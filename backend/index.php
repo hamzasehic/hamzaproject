@@ -19,6 +19,10 @@ require_once __DIR__ . '/rest/services/UserService.php';
 require_once __DIR__ . '/rest/services/BookingService.php';
 require_once __DIR__ . '/rest/services/UserMembershipService.php';
 require_once __DIR__ . '/rest/services/ExerciseService.php';
+require_once __DIR__ . '/rest/services/AuthService.php';
+require_once __DIR__ . '/middleware/AuthMiddleware.php';
+require_once __DIR__ . '/middleware/RoleMiddleware.php';
+require_once __DIR__ . '/utils/Roles.php';
 
 Flight::register('trainer_service', 'TrainerService');
 Flight::register('membership_service', 'MembershipService');
@@ -27,6 +31,7 @@ Flight::register('user_service', 'UserService');
 Flight::register('booking_service', 'BookingService');
 Flight::register('user_membership_service', 'UserMembershipService');
 Flight::register('exercise_service', 'ExerciseService');
+Flight::register('auth_service', 'AuthService');
 
 
 Flight::map('error', function (Throwable $e) {
@@ -66,5 +71,6 @@ require_once __DIR__ . '/rest/routes/UserRoutes.php';
 require_once __DIR__ . '/rest/routes/BookingRoutes.php';
 require_once __DIR__ . '/rest/routes/UserMembershipRoutes.php';
 require_once __DIR__ . '/rest/routes/ExerciseRoutes.php';
+require_once __DIR__ . '/rest/routes/AuthRoutes.php';
 
 Flight::start();

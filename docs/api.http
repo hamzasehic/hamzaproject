@@ -194,3 +194,39 @@ GET {{base}}/exercises
 
 ### Invalid muscle (400)
 GET {{base}}/exercises?muscle=pizza
+
+### Register (201): returns user and token
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "full_name": "Test Member", "email": "test.member@example.com", "password": "Password123", "password_confirm": "Password123", "role": "admin" }
+
+### Register again with the same email (400)
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "full_name": "Copy", "email": "test.member@example.com", "password": "Password123" }
+
+### Login as admin (200)
+# @name loginAdmin
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@gymhub.com", "password": "Admin123!" }
+
+### Wrong password (401)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@gymhub.com", "password": "wrong" }
+
+### Without a token (401)
+GET {{base}}/auth/me
+
+### With a token (200), paste the token from the login response
+GET {{base}}/auth/me
+Authorization: Bearer PASTE_TOKEN_HERE
+
+### With a broken token (401)
+GET {{base}}/auth/me
+Authorization: Bearer abc.def.ghi
