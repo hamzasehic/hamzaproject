@@ -10,6 +10,7 @@ class Config
     public static function JWT_SECRET()       { return self::get_env('JWT_SECRET', ''); }
     public static function JWT_EXPIRATION() { return self::get_env('JWT_EXPIRATION', 86400); }
     public static function EXTERNAL_API_KEY() { return self::get_env('EXTERNAL_API_KEY', ''); }
+    public static function CORS_ALLOWED_ORIGINS() { return self::get_env('CORS_ALLOWED_ORIGINS', 'http://localhost:8000,http://127.0.0.1:8000,http://localhost:5500,http://127.0.0.1:5500'); }
 
     public static function get_env($name, $default)
     {
