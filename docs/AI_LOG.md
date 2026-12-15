@@ -75,3 +75,22 @@ AI suggested adding a click event to an element that was not the correct button.
   created, routes required after Flight::start(), starting the server from the wrong folder).
 - Checked the business rules by trying to break them (full class, duplicate booking, deleting a bought plan).
 
+## Milestone 4
+
+### Tools used
+- Claude (chat): authentication with JWT, middleware, CORS, logging, frontend services and controllers, documentation, debugging.
+
+### AI mistakes
+1. **Incomplete script list.** The AI gave me only my own script tags for index.html. I replaced the whole block with it,
+   so jQuery, Toastr, Bootstrap and spapp disappeared and the console showed "Uncaught Error" in every file.
+   I found it through the console and restored the full list (libraries first, my files after, app.js last).
+2. **Sample password hashes.** The hashes in the sample data did not match the test password for one account,
+   so that login returned 401 while the other worked. I found it with a script that verifies the passwords and fixed the hash.
+3. **Partial HTML snippets.** The AI sent the sidebar changes in pieces. The old items stayed, so "Users" appeared twice and
+   members could see it. I noticed it in the browser and replaced the whole nav with one version.
+
+### What I did myself
+- Tested every endpoint with docs/api.http for both roles and for the error cases (401, 403, 400).
+- Debugged CORS and file:// problems (the page must be opened through a web server).
+- Decided what each role may do and checked that "member" cannot do admin actions even through the browser console.
+- (Add anything else you decided or changed.)

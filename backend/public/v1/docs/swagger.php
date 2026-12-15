@@ -15,6 +15,7 @@ foreach ($files as $file) {
 }
 
 $openapi = (new \OpenApi\Generator())->generate($files);
+$openapi->security = [['bearerAuth' => []]];
 
 header('Content-Type: application/json');
 echo $openapi->toJson();
