@@ -188,3 +188,7 @@ body.auth-mode main#spapp {
     background-size: cover;
     background-position: center;
 }
+
+body:not(.is-admin) .admin-only { display: none !important; }
+body:not(.is-auth) .auth-only { display: none !important; }
+body.is-auth .guest-only { display: none !important; }

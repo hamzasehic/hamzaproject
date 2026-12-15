@@ -78,7 +78,8 @@ class AuthService
         if (!empty($data['password'])) {
             $changes['password'] = $data['password'];
         }
-        return $this->user_service->update($user_id, $changes);
+        $user = $this->user_service->update($user_id, $changes);
+        return ['user' => $user, 'token' => $this->create_token($user)];
     }
 
     
