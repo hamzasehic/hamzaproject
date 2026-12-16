@@ -4,7 +4,7 @@ use OpenApi\Attributes as OA;
 
 #[OA\Info(
     title: 'GymHub API',
-    description: 'REST API of GymHub, a gym management application: trainers, membership plans, classes, bookings and an external exercises API. Errors are returned as {"error": "..."}. Unexpected failures return 500 with a generic message.',
+    description: 'REST API of GymHub, a gym management application: trainers, membership plans, classes, bookings, users and an external exercises API. Log in at POST /auth/login and send the token as "Authorization: Bearer <token>". 401 = missing, invalid or expired token; 403 = your role is not allowed to do this. Errors are returned as {"error": "..."}. Unexpected failures return 500 with a generic message.',
     version: '1.0'
 )]
 #[OA\Server(url: API_BASE_URL, description: 'This server')]
@@ -160,6 +160,40 @@ use OpenApi\Attributes as OA;
     properties: [
         new OA\Property(property: 'muscles', type: 'array', items: new OA\Items(type: 'string'), example: ['biceps', 'chest', 'lats']),
         new OA\Property(property: 'difficulties', type: 'array', items: new OA\Items(type: 'string'), example: ['beginner', 'intermediate', 'expert'])
+    ]
+)]
+#[OA\SecurityScheme(securityScheme: 'bearerAuth', type: 'http', scheme: 'bearer', bearerFormat: 'JWT', description: 'Log in at POST /auth/login, then paste the token here.')]
+#[OA\Schema(
+    schema: 'LoginInput',
+    required: ['email', 'password'],
+    properties: [
+        new OA\Property(property: 'email', type: 'string', example: 'admin@gymhub.com'),
+        new OA\Property(property: 'password', type: 'string', example: 'Admin123!')
+    ]
+)]
+#[OA\Schema(
+    schema: 'RegisterInput',
+    required: ['full_name', 'email', 'password'],
+    properties: [
+        new OA\Property(property: 'full_name', type: 'string', example: 'Test Member'),
+        new OA\Property(property: 'email', type: 'string', example: 'test.member@example.com'),
+        new OA\Property(property: 'password', type: 'string', example: 'Password123', description: '8 to 72 characters'),
+        new OA\Property(property: 'password_confirm', type: 'string', example: 'Password123')
+    ]
+)]
+#[OA\Schema(
+    schema: 'ProfileInput',
+    properties: [
+        new OA\Property(property: 'full_name', type: 'string', example: 'Emma Brown'),
+        new OA\Property(property: 'password', type: 'string', example: 'NewPassword123', description: 'Optional. Empty means keep the current password.'),
+        new OA\Property(property: 'password_confirm', type: 'string', example: 'NewPassword123')
+    ]
+)]
+#[OA\Schema(
+    schema: 'AuthResponse',
+    properties: [
+        new OA\Property(property: 'user', ref: '#/components/schemas/User'),
+        new OA\Property(property: 'token', type: 'string', example: 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...')
     ]
 )]
 class DocSetup

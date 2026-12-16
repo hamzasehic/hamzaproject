@@ -8,13 +8,14 @@ class ClassDao extends BaseDao
         parent::__construct('classes');
     }
 
-    public function getAllWithTrainer()
+     public function getAllWithTrainer()
     {
         $stmt = $this->connection->prepare(
-            'SELECT c.*, t.full_name AS trainer_name
+            "SELECT c.*, t.full_name AS trainer_name,
+                    (SELECT COUNT(*) FROM bookings b WHERE b.class_id = c.id AND b.status = 'booked') AS booked
              FROM classes c
              JOIN trainers t ON t.id = c.trainer_id
-             ORDER BY c.start_time'
+             ORDER BY c.start_time"
         );
         $stmt->execute();
         return $stmt->fetchAll();
@@ -23,11 +24,12 @@ class ClassDao extends BaseDao
     public function getUpcoming()
     {
         $stmt = $this->connection->prepare(
-            'SELECT c.*, t.full_name AS trainer_name
+            "SELECT c.*, t.full_name AS trainer_name,
+                    (SELECT COUNT(*) FROM bookings b WHERE b.class_id = c.id AND b.status = 'booked') AS booked
              FROM classes c
              JOIN trainers t ON t.id = c.trainer_id
              WHERE c.start_time > NOW()
-             ORDER BY c.start_time'
+             ORDER BY c.start_time"
         );
         $stmt->execute();
         return $stmt->fetchAll();

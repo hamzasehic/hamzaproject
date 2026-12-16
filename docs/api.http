@@ -194,3 +194,114 @@ GET {{base}}/exercises
 
 ### Invalid muscle (400)
 GET {{base}}/exercises?muscle=pizza
+
+### Register (201): returns user and token
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "full_name": "Test Member", "email": "test.member@example.com", "password": "Password123", "password_confirm": "Password123", "role": "admin" }
+
+### Register again with the same email (400)
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "full_name": "Copy", "email": "test.member@example.com", "password": "Password123" }
+
+### Login as admin (200)
+# @name loginAdmin
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@gymhub.com", "password": "Admin123!" }
+
+### Wrong password (401)
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@gymhub.com", "password": "wrong" }
+
+### Without a token (401)
+GET {{base}}/auth/me
+
+### With a token (200), paste the token from the login response
+GET {{base}}/auth/me
+Authorization: Bearer PASTE_TOKEN_HERE
+
+### With a broken token (401)
+GET {{base}}/auth/me
+Authorization: Bearer abc.def.ghi
+
+
+### Login as admin
+# @name loginAdmin
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@gymhub.com", "password": "Admin123!" }
+
+### Login as member (Emma)
+# @name loginMember
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "emma@example.com", "password": "Member123!" }
+
+### No token (401)
+GET {{base}}/trainers
+
+### Member reads trainers (200)
+GET {{base}}/trainers
+Authorization: Bearer {{loginMember.response.body.token}}
+
+### Member creates a trainer (403)
+POST {{base}}/trainers
+Authorization: Bearer {{loginMember.response.body.token}}
+Content-Type: application/json
+
+{ "full_name": "Hacker", "specialty": "Yoga" }
+
+### Admin creates a trainer (201)
+POST {{base}}/trainers
+Authorization: Bearer {{loginAdmin.response.body.token}}
+Content-Type: application/json
+
+{ "full_name": "Admin Trainer", "specialty": "Yoga" }
+
+### Member lists users (403)
+GET {{base}}/users
+Authorization: Bearer {{loginMember.response.body.token}}
+
+### Admin lists users (200)
+GET {{base}}/users
+Authorization: Bearer {{loginAdmin.response.body.token}}
+
+### Member deletes a class (403)
+DELETE {{base}}/classes/1
+Authorization: Bearer {{loginMember.response.body.token}}
+
+### Member books for HIMSELF even if he sends another user_id (booking belongs to Emma, id 2)
+POST {{base}}/bookings
+Authorization: Bearer {{loginMember.response.body.token}}
+Content-Type: application/json
+
+{ "user_id": 3, "class_id": 4 }
+
+### Member reads his own bookings (200)
+GET {{base}}/users/2/bookings
+Authorization: Bearer {{loginMember.response.body.token}}
+
+### Member reads somebody else's bookings (403)
+GET {{base}}/users/3/bookings
+Authorization: Bearer {{loginMember.response.body.token}}
+
+### Member lists ALL bookings (403)
+GET {{base}}/bookings
+Authorization: Bearer {{loginMember.response.body.token}}
+
+### Admin lists all bookings (200)
+GET {{base}}/bookings
+Authorization: Bearer {{loginAdmin.response.body.token}}
+
+### Member searches exercises (200)
+GET {{base}}/exercises?muscle=biceps
+Authorization: Bearer {{loginMember.response.body.token}}

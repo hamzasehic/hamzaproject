@@ -1,50 +1,81 @@
-<h2 class="mb-1">Memberships</h2>
-<p class="text-muted mb-4">Choose the plan that fits your training.</p>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-1">Memberships</h2>
+        <p class="text-muted mb-0">Choose the plan that fits your training.</p>
+    </div>
+    <button class="btn btn-accent mt-2 mt-md-0 admin-only" id="add-plan-btn">
+        <i class="bi bi-plus-lg"></i> Add plan
+    </button>
+</div>
 
-<div class="row g-4">
-    <div class="col-12 col-md-6 col-xl-4">
-        <div class="card plan-card h-100">
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Monthly</h5>
-                <div class="plan-price">$30 <span>/ month</span></div>
-                <ul class="plan-features list-unstyled">
-                    <li><i class="bi bi-check-circle-fill"></i> Gym access</li>
-                    <li><i class="bi bi-check-circle-fill"></i> Locker room</li>
-                    <li><i class="bi bi-x-circle"></i> Group classes</li>
-                </ul>
-                <a href="#bookings" class="btn btn-outline-accent mt-auto">Choose plan</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-12 col-md-6 col-xl-4">
-        <div class="card plan-card plan-featured h-100">
-            <div class="card-body d-flex flex-column">
-                <span class="badge badge-accent mb-2 align-self-start">Most popular</span>
-                <h5 class="card-title">3 Months</h5>
-                <div class="plan-price">$75 <span>/ 3 months</span></div>
-                <ul class="plan-features list-unstyled">
-                    <li><i class="bi bi-check-circle-fill"></i> Gym access</li>
-                    <li><i class="bi bi-check-circle-fill"></i> Locker room</li>
-                    <li><i class="bi bi-check-circle-fill"></i> Group classes</li>
-                </ul>
-                <a href="#bookings" class="btn btn-outline-accent mt-auto">Choose plan</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-12 col-md-6 col-xl-4">
-        <div class="card plan-card h-100">
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Yearly</h5>
-                <div class="plan-price">$250 <span>/ year</span></div>
-                <ul class="plan-features list-unstyled">
-                    <li><i class="bi bi-check-circle-fill"></i> Gym access</li>
-                    <li><i class="bi bi-check-circle-fill"></i> Locker room</li>
-                    <li><i class="bi bi-check-circle-fill"></i> Group classes</li>
-                    <li><i class="bi bi-check-circle-fill"></i> 2 personal training sessions</li>
-                </ul>
-                <a href="#bookings" class="btn btn-outline-accent mt-auto">Choose plan</a>
-            </div>
-        </div>
-    </div>
+<div class="alert alert-light border mb-4" id="my-membership"></div>
 
+<div class="row g-4" id="plans-list"></div>
+
+<div class="modal fade" id="planModal" tabindex="-1" aria-labelledby="planModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="plan-form" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="planModalLabel">Plan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="ms-id">
+                    <div class="mb-3">
+                        <label for="ms-name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="ms-name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="ms-price" class="form-label">Price ($)</label>
+                        <input type="number" class="form-control" id="ms-price" min="0" step="0.01">
+                    </div>
+                    <div class="mb-3">
+                        <label for="ms-duration" class="form-label">Duration (days)</label>
+                        <input type="number" class="form-control" id="ms-duration" min="1">
+                    </div>
+                    <div class="mb-3">
+                        <label for="ms-description" class="form-label">Description</label>
+                        <input type="text" class="form-control" id="ms-description">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-accent">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deletePlanModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Delete plan</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">Are you sure you want to delete <strong id="delete-plan-name"></strong>?</div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirm-delete-plan">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="buyPlanModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm purchase</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">You are about to buy <strong id="buy-plan-name"></strong> for <strong id="buy-plan-price"></strong>. It starts today.</div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-accent" id="confirm-buy-plan">Buy</button>
+            </div>
+        </div>
+    </div>
 </div>

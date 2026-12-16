@@ -51,3 +51,14 @@ logic, DAOs are the only layer that talks to the database.
 - The password hash is never returned. The external API key stays on the backend (config.php, not committed).
 - Every new endpoint must be added to docs/api.http and documented in backend/public/v1/docs/paths.
 - Never log secrets.
+
+## Middleware, security and frontend rules (Milestone 4)
+- Protected routes live in the `Flight::group(...)` with `AuthMiddleware` in index.php; public routes are only `GET /` and the auth routes.
+- Admin-only routes get `->addMiddleware(new RoleMiddleware([Roles::ADMIN]))`. "Own data only" rules use `Access::require_self_or_admin()`.
+- A member's user id always comes from the token (`Flight::get('user')`), never from the request body.
+- Registration always creates a member; the client never chooses a role.
+- Log with `Logger` (info.log, error.log); never log passwords, tokens or API keys. Unexpected errors return a generic 500 message.
+- Frontend: view -> controller -> service -> RestClient. Only RestClient calls `$.ajax`. Services know URLs, controllers know the HTML.
+- Every value that comes from the server and goes into HTML must pass through `Utils.escape` (XSS).
+- Hidden buttons are only convenience; real access control is on the backend.
+- Element ids must be unique across all views (spapp keeps every loaded view in the same page).

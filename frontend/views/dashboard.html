@@ -1,75 +1,51 @@
 <div class="hero mb-4">
     <h2 class="mb-1">Dashboard</h2>
-    <p class="mb-0">Welcome to GymHub.</p>
+    <p class="mb-0" id="dash-welcome">Welcome to GymHub.</p>
 </div>
 
 <div class="row g-3 mb-4">
     <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card stat-card">
-            <div class="card-body">
-                <div class="stat-label">Active members</div>
-                <div class="stat-value">128</div>
-            </div>
-        </div>
+        <div class="card stat-card"><div class="card-body">
+            <div class="stat-label" id="dash-label-1">&nbsp;</div>
+            <div class="stat-value" id="dash-value-1">-</div>
+        </div></div>
     </div>
     <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card stat-card">
-            <div class="card-body">
-                <div class="stat-label">Classes today</div>
-                <div class="stat-value">6</div>
-            </div>
-        </div>
+        <div class="card stat-card"><div class="card-body">
+            <div class="stat-label" id="dash-label-2">&nbsp;</div>
+            <div class="stat-value" id="dash-value-2">-</div>
+        </div></div>
     </div>
     <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card stat-card">
-            <div class="card-body">
-                <div class="stat-label">My bookings</div>
-                <div class="stat-value">3</div>
-            </div>
-        </div>
+        <div class="card stat-card"><div class="card-body">
+            <div class="stat-label" id="dash-label-3">&nbsp;</div>
+            <div class="stat-value" id="dash-value-3">-</div>
+        </div></div>
     </div>
     <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card stat-card">
-            <div class="card-body">
-                <div class="stat-label">Membership expires in</div>
-                <div class="stat-value">18 days</div>
-            </div>
-        </div>
+        <div class="card stat-card"><div class="card-body">
+            <div class="stat-label" id="dash-label-4">&nbsp;</div>
+            <div class="stat-value" id="dash-value-4">-</div>
+        </div></div>
     </div>
 </div>
 
 <div class="card">
-    <div class="card-header fw-semibold">Upcoming classes</div>
+    <div class="card-header fw-semibold d-flex justify-content-between">
+        <span>Upcoming classes</span>
+        <a href="#classes" class="small">See all</a>
+    </div>
     <div class="table-responsive">
         <table class="table mb-0">
             <thead>
                 <tr>
-                    <th class="w-25">Class</th>
-                    <th class="w-25">Trainer</th>
-                    <th class="w-25">Time</th>
-                    <th class="w-25">Spots left</th>
+                    <th>Class</th>
+                    <th>Trainer</th>
+                    <th>Date &amp; time</th>
+                    <th class="text-center">Spots left</th>
                 </tr>
             </thead>
-            <tbody>
-                <tr>
-                    <td>Morning Yoga</td>
-                    <td>Amina Hadzic</td>
-                    <td>Today, 08:00</td>
-                    <td >5</td>
-                </tr>
-                <tr>
-                    <td>HIIT (High Intensity Interval Training)</td>
-                    <td>Kenan Begic</td>
-                    <td>Today, 18:00</td>
-                    <td >2</td>
-                </tr>
-                <tr>
-                    <td>Strength Basics</td>
-                    <td>Lejla Softic</td>
-                    <td>Tomorrow, 10:00</td>
-                    <td >9</td>
-                </tr>
-            </tbody>
+            <tbody id="dash-classes"></tbody>
         </table>
     </div>
 </div>

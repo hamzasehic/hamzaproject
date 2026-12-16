@@ -1,54 +1,65 @@
-<h2 class="mb-1">Trainers</h2>
-<p class="text-muted mb-4">Meet our team of certified trainers.</p>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-1">Trainers</h2>
+        <p class="text-muted mb-0">Meet our team of certified trainers.</p>
+    </div>
+    <button class="btn btn-accent mt-2 mt-md-0 admin-only" id="add-trainer-btn">
+        <i class="bi bi-plus-lg"></i> Add trainer
+    </button>
+</div>
 
-<div class="row g-4">
+<div class="row g-4" id="trainers-list"></div>
 
-    <div class="col-12 col-md-6 col-xl-3">
-        <div class="card trainer-card h-100 text-center">
-            <div class="card-body d-flex flex-column align-items-center">
-                <div class="trainer-avatar">AH</div>
-                <h5 class="card-title mt-3 mb-1">Amina Hadzic</h5>
-                <div class="trainer-role mb-2">Yoga &amp; Pilates</div>
-                <p class="text-muted small">8 years of experience. Focused on flexibility, posture and recovery.</p>
-                <a href="#classes" class="btn btn-outline-accent btn-sm mt-auto">View classes</a>
+<div class="modal fade" id="trainerModal" tabindex="-1" aria-labelledby="trainerModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="trainer-form" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="trainerModalLabel">Trainer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="tr-id">
+                    <div class="mb-3">
+                        <label for="tr-name" class="form-label">Full name</label>
+                        <input type="text" class="form-control" id="tr-name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="tr-specialty" class="form-label">Specialty</label>
+                        <input type="text" class="form-control" id="tr-specialty">
+                    </div>
+                    <div class="mb-3">
+                        <label for="tr-experience" class="form-label">Years of experience</label>
+                        <input type="number" class="form-control" id="tr-experience" min="0" max="60">
+                    </div>
+                    <div class="mb-3">
+                        <label for="tr-bio" class="form-label">Bio</label>
+                        <textarea class="form-control" id="tr-bio" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-accent">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteTrainerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Delete trainer</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete <strong id="delete-trainer-name"></strong>?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirm-delete-trainer">Delete</button>
             </div>
         </div>
     </div>
-
-    <div class="col-12 col-md-6 col-xl-3">
-        <div class="card trainer-card h-100 text-center">
-            <div class="card-body d-flex flex-column align-items-center">
-                <div class="trainer-avatar">KB</div>
-                <h5 class="card-title mt-3 mb-1">Kenan Begic</h5>
-                <div class="trainer-role mb-2">HIIT &amp; Cardio</div>
-                <p class="text-muted small">6 years of experience. High-energy workouts for fat loss and endurance.</p>
-                <a href="#classes" class="btn btn-outline-accent btn-sm mt-auto">View classes</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-12 col-md-6 col-xl-3">
-        <div class="card trainer-card h-100 text-center">
-            <div class="card-body d-flex flex-column align-items-center">
-                <div class="trainer-avatar">LS</div>
-                <h5 class="card-title mt-3 mb-1">Lejla Softic</h5>
-                <div class="trainer-role mb-2">Strength Training</div>
-                <p class="text-muted small">10 years of experience. Builds strength programs for all levels.</p>
-                <a href="#classes" class="btn btn-outline-accent btn-sm mt-auto">View classes</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-12 col-md-6 col-xl-3">
-        <div class="card trainer-card h-100 text-center">
-            <div class="card-body d-flex flex-column align-items-center">
-                <div class="trainer-avatar">DM</div>
-                <h5 class="card-title mt-3 mb-1">Damir Mujic</h5>
-                <div class="trainer-role mb-2">Boxing &amp; Conditioning</div>
-                <p class="text-muted small">5 years of experience. Technique, speed and full-body conditioning.</p>
-                <a href="#classes" class="btn btn-outline-accent btn-sm mt-auto">View classes</a>
-            </div>
-        </div>
-    </div>
-
 </div>
