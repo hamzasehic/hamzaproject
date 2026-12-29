@@ -78,6 +78,12 @@ $(document).on('click', '.plan-edit', function () { MembershipController.openFor
 
 $(document).on('submit', '#plan-form', function (e) {
     e.preventDefault();
+        if (!Validation.validate($(this), [
+        { field: '#ms-name', label: 'Name', required: true, min: 2, max: 50 },
+        { field: '#ms-price', label: 'Price', required: true, number: true, minValue: 0.01, maxValue: 10000 },
+        { field: '#ms-duration', label: 'Duration', required: true, integer: true, minValue: 1, maxValue: 3650 },
+        { field: '#ms-description', label: 'Description', max: 255 }
+    ])) return;
     const id = $('#ms-id').val();
     const data = {
         name: $('#ms-name').val().trim(),

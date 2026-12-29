@@ -69,6 +69,12 @@ $(document).on('click', '.user-edit', function () { UserController.openForm(User
 
 $(document).on('submit', '#user-form', function (e) {
     e.preventDefault();
+    const isNew = !$('#us-id').val();
+    if (!Validation.validate($(this), [
+        { field: '#us-name', label: 'Full name', required: true, min: 2, max: 100 },
+        { field: '#us-email', label: 'Email', required: true, email: true, max: 150 },
+        { field: '#us-password', label: 'Password', required: isNew, min: 8, max: 72 }
+    ])) return;
     const id = $('#us-id').val();
     const data = {
         full_name: $('#us-name').val().trim(),

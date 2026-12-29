@@ -32,6 +32,12 @@ const ProfileController = {
 
 $(document).on('submit', '#profile-form', function (e) {
     e.preventDefault();
+    const changingPassword = $('#pf-password').val() !== '';
+    if (!Validation.validate($(this), [
+        { field: '#pf-name', label: 'Full name', required: true, min: 2, max: 100 },
+        { field: '#pf-password', label: 'New password', min: 8, max: 72 },
+        { field: '#pf-confirm', label: 'Confirm password', required: changingPassword, sameAs: '#pf-password' }
+    ])) return;
     const password = $('#pf-password').val();
     if (password && password !== $('#pf-confirm').val()) {
         toastr.error('Passwords do not match.');
