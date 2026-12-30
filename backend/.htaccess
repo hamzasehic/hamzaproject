@@ -4,6 +4,9 @@ RewriteBase /api/
 # Apache otherwise hides the Authorization header from PHP
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
+# Never serve internal folders (logs, config, source code, libraries) directly
+RewriteRule ^(logs|config|vendor|rest|middleware|utils|tests)(/|$) - [F,L]
+
 # Real files (Swagger UI and swagger.php) are served directly, everything else goes to the router
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.php [QSA,L]
