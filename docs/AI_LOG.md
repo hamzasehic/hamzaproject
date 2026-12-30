@@ -94,3 +94,35 @@ AI suggested adding a click event to an element that was not the correct button.
 - Debugged CORS and file:// problems (the page must be opened through a web server).
 - Decided what each role may do and checked that "member" cannot do admin actions even through the browser console.
 - (Add anything else you decided or changed.)
+
+## Milestone 5: Frontend MVC, Validations, and Deployment
+
+### AI Tools Used and For What
+- **Claude:** Deployment planning for shared PHP hosting (InfinityFree), notes on free-hosting limitations (JavaScript + cookie check, lack of SSH/Composer), database import script preparation, `backend/.htaccess` security rules, and PowerShell deployment packaging commands.
+- **Gemini:** Step-by-step walkthrough for InfinityFree setup, phpMyAdmin import verification, local `deploy/` preparation and `composer install --no-dev`, production `config.php` configuration, troubleshooting Windows Smart App Control blocking FileZilla (switching to WinSCP), Swagger UI browser testing, `README.md` deployment section, and drafting/updating `AGENTS.md` and `docs/AI_LOG.md`.
+- **[Optional — Frontend MVC & Validations]:** [If you used AI for refactoring frontend services/controllers/views or adding client/server validations, briefly state which tool and files; otherwise delete this line.]
+
+### Most Important Prompts
+1. `"I'll send you the steps Claude gave me for Milestone 5 deployment (InfinityFree, database setup, deploy folder, config.php, .htaccess). Walk me through them step by step for my domain gymhub.site.je."`
+2. `"Smart App Control is shutting down FileZilla — what should I use instead?"`
+3. `"Is sql303.infinityfree.com my FTP hostname for WinSCP login?"` *(clarified MySQL host vs. FTP host `ftpupload.net`)*
+4. `"How do I test Swagger UI in the browser on the hosted version?"`
+5. `"Here is the full project requirements document — check whether I need AI_LOG.md and AGENTS.md for Milestone 5 and help me draft them in English."`
+6. `[Optional: Add 1 short prompt if you used AI for MVC refactoring or form validations.]`
+
+### Cases Where AI Was Wrong or Produced Poor Output (at least 2)
+
+1. **Concatenated single-line `.htaccess` rules (Claude)**
+   - **What was wrong:** In the deployment steps provided by Claude, all Apache directives and comments for `backend/.htaccess` were collapsed onto a single line (e.g., `RewriteEngine OnRewriteBase /api/# Apache...`). On Apache/InfinityFree, this breaks the syntax and would cause a `500 Internal Server Error` instead of routing requests and blocking internal directories.
+   - **How I noticed it:** Caught during review before building the `deploy/` folder and uploading to the server.
+   - **How I fixed it:** Separated every directive and comment onto its own line in `backend/.htaccess`, committed the corrected file to Git, packaged it into `deploy/api/`, and verified that direct browser requests to `/api/config/config.php`, `/api/vendor/autoload.php`, and `/api/logs/` are blocked (`403 Forbidden`).
+
+2. **Incorrectly stating that `AI_LOG.md` was not required for Milestone 5 (Gemini)**
+   - **What was wrong:** When asked whether an AI log was needed for Milestone 5, Gemini initially answered that it was not mentioned in the Milestone 5 summary and treated it as optional (suggesting only a short section inside `README.md`).
+   - **How I noticed it:** Cross-checked the full project requirements document, which explicitly states that both `AGENTS.md` and `docs/AI_LOG.md` must be updated in *every* milestone, with a `-0.25` point penalty if missing or not updated.
+   - **How I fixed it:** Created/updated `AGENTS.md` in the repository root and added this complete Milestone 5 section to `docs/AI_LOG.md` before opening the pull request.
+
+3. **Suboptimal deployment step ordering and FileZilla installation issue (Claude & Gemini)**
+   - **What was wrong:** Claude placed the `backend/.htaccess` update *after* creating the `deploy/` folder, requiring redundant copying. Additionally, both guides recommended FileZilla Client without accounting for Windows 11 Smart App Control blocking it.
+   - **How I noticed it:** While preparing the upload step on Windows 11, Smart App Control blocked FileZilla from launching.
+   - **How I fixed it:** Updated `backend/.htaccess` before running the `deploy/` build script, and switched to WinSCP with hidden files enabled to upload `deploy/` contents cleanly into `/htdocs`.
