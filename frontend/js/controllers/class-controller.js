@@ -100,6 +100,14 @@ $(document).on('click', '.class-edit', function () { ClassController.openForm(Cl
 
 $(document).on('submit', '#class-form', function (e) {
     e.preventDefault();
+    const isNew = !$('#cl-id').val();
+    if (!Validation.validate($(this), [
+        { field: '#cl-name', label: 'Class name', required: true, min: 2, max: 100 },
+        { field: '#cl-trainer', label: 'Trainer', required: true },
+        { field: '#cl-time', label: 'Date and time', required: true, future: isNew },
+        { field: '#cl-capacity', label: 'Capacity', required: true, integer: true, minValue: 1, maxValue: 200 },
+        { field: '#cl-description', label: 'Description', max: 255 }
+    ])) return;
     const id = $('#cl-id').val();
     const time = $('#cl-time').val();                    
     const data = {

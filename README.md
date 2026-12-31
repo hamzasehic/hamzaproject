@@ -192,3 +192,17 @@ ERD with 6 entities (users, memberships, user_memberships, trainers, classes, bo
 
 ## Status
 Milestone 4: authentication, authorization, middleware, logging and a fully connected frontend.
+
+## Deployment (Live Demo)
+
+- **Live URL:** https://gymhub.site.je
+- **Swagger UI (browser):** https://gymhub.site.je/api/public/v1/docs/
+
+### Test accounts
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| Admin | admin@gymhub.com | Admin123! |
+| User | emma@example.com | Member123! |
+
+> **Note on API testing on InfinityFree hosting:** Free InfinityFree accounts enforce a JavaScript + cookie security check. Because of this, the app and Swagger UI work normally from a web browser (same origin: `/` and `/api/`), and outbound cURL requests from the server to the external API (API Ninjas) work as expected. However, direct API tools that do not execute JavaScript (Postman, cURL, `api.http`) are blocked on the hosted version and return a `403` / JavaScript challenge page instead of JSON. Locally, all API clients work normally.

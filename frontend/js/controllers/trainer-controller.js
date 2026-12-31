@@ -71,6 +71,11 @@ $(document).on('click', '.trainer-edit', function () {
 
 $(document).on('submit', '#trainer-form', function (e) {
     e.preventDefault();
+        if (!Validation.validate($(this), [
+        { field: '#tr-name', label: 'Full name', required: true, min: 2, max: 100 },
+        { field: '#tr-specialty', label: 'Specialty', required: true, min: 2, max: 100 },
+        { field: '#tr-experience', label: 'Years of experience', integer: true, minValue: 0, maxValue: 60 }
+    ])) return;
     const id = $('#tr-id').val();
     const data = {
         full_name: $('#tr-name').val().trim(),

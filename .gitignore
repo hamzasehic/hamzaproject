@@ -5,3 +5,4 @@ backend/vendor/
 .DS_Store
 desktop.ini
 Thumbs.db
+deploy/

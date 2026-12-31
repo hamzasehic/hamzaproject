@@ -1,6 +1,10 @@
 
 $(document).on('submit', '#login-form', function (e) {
     e.preventDefault();
+        if (!Validation.validate($(this), [
+        { field: '#login-email', label: 'Email', required: true, email: true },
+        { field: '#login-password', label: 'Password', required: true }
+    ])) return;
     const button = $(this).find('button[type=submit]').prop('disabled', true);
 
     AuthService.login(
@@ -22,6 +26,12 @@ $(document).on('submit', '#login-form', function (e) {
 
 $(document).on('submit', '#register-form', function (e) {
     e.preventDefault();
+        if (!Validation.validate($(this), [
+        { field: '#reg-name', label: 'Full name', required: true, min: 2, max: 100 },
+        { field: '#reg-email', label: 'Email', required: true, email: true, max: 150 },
+        { field: '#reg-password', label: 'Password', required: true, min: 8, max: 72 },
+        { field: '#reg-confirm', label: 'Confirm password', required: true, sameAs: '#reg-password' }
+    ])) return;
     const password = $('#reg-password').val();
     if (password !== $('#reg-confirm').val()) {
         toastr.error('Passwords do not match.');
